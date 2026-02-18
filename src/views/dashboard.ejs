@@ -1,0 +1,46 @@
+<h1>Admin Panel</h1>
+
+<h2>Tracking qo‘shish</h2>
+<form method="POST" action="/add-track">
+  <input name="code" placeholder="Tracking kod" required />
+  <button type="submit">Qo‘shish</button>
+</form>
+
+<h2>Mavjud trackinglar</h2>
+<ul>
+  <% tracks.forEach(track => { %>
+    <li>
+      <%= track.code %> - <%= track.status %>
+      <a href="/delete-track/<%= track._id %>">❌ O‘chirish</a>
+    </li>
+  <% }) %>
+</ul>
+
+<h2>Foydalanuvchilar</h2>
+<ul>
+  <% users.forEach(user => { %>
+    <li>
+      @<%= user.username %> | <%= user.phone %> | <%= user.address %>
+    </li>
+  <% }) %>
+</ul>
+<h2>Savollar</h2>
+
+<ul>
+  <% questions.forEach(q => { %>
+    <li>
+      <b>Savol:</b> <%= q.question %><br>
+      <b>Status:</b> <%= q.status %><br>
+
+      <% if(q.status === "kutmoqda") { %>
+        <form method="POST" action="/answer/<%= q._id %>">
+          <input name="answer" placeholder="Javob yozing" required />
+          <button type="submit">Javob berish</button>
+        </form>
+      <% } else { %>
+        <b>Javob:</b> <%= q.answer %>
+      <% } %>
+      <hr>
+    </li>
+  <% }) %>
+</ul>
