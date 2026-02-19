@@ -4,8 +4,12 @@ import dotenv from "dotenv";
 import session from "express-session";
 import adminRoutes from "./routes/admin.js";
 import { bot } from "./bot.js";
+import connectDB from "./config/db.js"
 
-dotenv.config();
+dotenv.config({ path: "./src/.env" });
+
+connectDB();
+
 
 mongoose.connect(process.env.MONGO_URI);
 
@@ -28,6 +32,7 @@ app.post(`/bot${process.env.TOKEN}`, (req, res) => {
   res.sendStatus(200);
 });
 
-app.listen(3000, () => {
-  console.log("Server ishlayapti 🚀");
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });

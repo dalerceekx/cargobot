@@ -34,29 +34,27 @@ bot.on("callback_query", async (query) => {
   // 📞 Bog‘lanish
   if (data === "contact") {
     bot.sendMessage(chatId,`
-📱 Tel: +998901234567
-💬 TG: @username
-📢 Kanal: https://t.me/kanal`);
+📱 Tel: +998880815040
+💬 TG: @TSA_CARGO
+📢 Kanal: https://t.me/Xitoy_Uzb_Sifatli_Arzon_kargo`);
   }
 
   // 💱 Yuan
   if (data === "yuan") {
-    bot.sendMessage(chatId, "Guruh: https://t.me/yuan_group");
+    bot.sendMessage(chatId, "Guruh: https://t.me/ArzonYUANuz");
   }
 
   // 🎥 Video
   if (data === "video") {
-    bot.sendMessage(chatId, "Video darslik guruhi: https://t.me/video_group");
+    bot.sendMessage(chatId, "Video darslik guruhi: https://t.me/VideoDarslikCargo, https://t.me/XitoydanzakzBerish1");
   }
 
   // 💰 Tariflar
   if (data === "tarif") {
-    bot.sendMessage(chatId, `✈️ Avia - 12$/kg
-🚛 Avto - 10$/kg
-🚢 Dengiz - 8$/kg
-⚡ Express - 15$/kg
-📦 Oddiy - 7$/kg
-🔥 Premium - 20$/kg`);
+    bot.sendMessage(chatId, `
+    ✈️  Avia - 8,5$/kg -->Brend, seriya, komerski-10$, minimalka yoq, kelish muddati 3-8 kun, haftasiga 2-3 ta reys;
+    🚛 Avto - 6,5$/kg --> minimalka yoq, kelish muddati 10-18 kun, haftada 2-3 ta reys
+    📦 optom - 1$/kg --> yukingiz 1ta dokondan kamida 7kg bolishi kerak `);
   }
 
   // 👤 Profil
@@ -128,26 +126,28 @@ bot.on("callback_query", async (query) => {
 
 });
 
-if (data === "check") {
-  bot.sendMessage(chatId, "Tovar kodni yuboring:");
+bot.on("callback_query", async (callbackQuery) => {
+  const data = callbackQuery.data;
+  const chatId = callbackQuery.message.chat.id;
 
-  bot.once("message", async (msg) => {
-    const track = await Track.findOne({ code: msg.text });
+  if (data === "check") {
+    bot.sendMessage(chatId, "Tovar kodni yuboring:");
 
-    if (!track) {
-      return bot.sendMessage(chatId, 
-        "🚚 Hali yetib kelmagan.");
-    }
+    bot.once("message", async (msg) => {
+      const track = await Track.findOne({ code: msg.text });
 
-    if (track.status === "skladda") {
-      bot.sendMessage(chatId, 
-        "📦 Yukingiz skladda.");
-    } else {
-      bot.sendMessage(chatId, 
-        "🚚 Hali yetib kelmagan.");
-    }
-  });
-}
+      if (!track) {
+        return bot.sendMessage(chatId, "🚚 Hali yetib kelmagan.");
+      }
+
+      if (track.status === "skladda") {
+        bot.sendMessage(chatId, "📦 Yukingiz skladda.");
+      } else {
+        bot.sendMessage(chatId, "🚚 Hali yetib kelmagan.");
+      }
+    });
+  }
+});
 
 const ADMIN_ID = Number(process.env.ADMIN_ID);
 
